@@ -1,0 +1,22 @@
+{
+  "name": "@effect-ui-sfc/vite-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vite plugin: compiles .ui.tsx single-file components (and the .use.tsx composables they use) on the fly",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "vp test"
+  },
+  "dependencies": {
+    "@effect-ui-sfc/compiler": "workspace:*"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "vite-plus": "*"
+  }
+}

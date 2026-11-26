@@ -1,0 +1,23 @@
+{
+  "name": "@effect-ui-sfc/app-shop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "typecheck": "ui-sfc-check src gen test",
+    "test": "vp test"
+  },
+  "dependencies": {
+    "@effect-ui-sfc/runtime": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect-ui-sfc/compiler": "workspace:*",
+    "@effect-ui-sfc/vite-plugin": "workspace:*",
+    "@effect/vitest": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

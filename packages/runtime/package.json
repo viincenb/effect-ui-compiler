@@ -1,0 +1,13 @@
+{
+  "name": "@effect-ui-sfc/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Helpers the compiled components import: plain functions and types over Effect UI, no runtime of their own",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "effect": "4.1.6"
+  }
+}

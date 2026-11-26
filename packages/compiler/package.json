@@ -1,0 +1,31 @@
+{
+  "name": "@effect-ui-sfc/compiler",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Compiles .ui.tsx single-file components and function* components to Effect UI builder code",
+  "bin": {
+    "ui-sfc": "./src/compile.mjs",
+    "ui-sfc-check": "./src/check.mjs"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/compile.mjs",
+    "./composables": "./src/composables.mjs",
+    "./check": "./src/check.mjs",
+    "./vitest-setup": "./src/vitest-setup.mjs"
+  },
+  "scripts": {
+    "typecheck": "node src/check.mjs -p ../runtime/tsconfig.json",
+    "test": "vp test"
+  },
+  "dependencies": {
+    "ts5": "npm:typescript@5.9.3",
+    "tsrs": "catalog:"
+  },
+  "devDependencies": {
+    "@effect-ui-sfc/runtime": "workspace:*",
+    "@effect/vitest": "catalog:",
+    "effect": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

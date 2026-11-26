@@ -1,0 +1,19 @@
+node_modules/
+gen/
+.gen/
+dist/
+*.tsbuildinfo
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# local research notes and agent instructions, kept out of the repo
+CLAUDE.md
+.notes/

@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "@effect-ui-sfc/jsx-runtime"
+  },
+  "include": ["src", "test/cases", "test/baseline", "test/equivalence.test.tsx"]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "effect-ui-sfc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Research: a compiled, Effect-native authoring layer (TSX, single-file components, function* components) for Effect UI",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "ready": "vp check && vp run typecheck && vp test && vp run -r build",
+    "dev": "vp run @effect-ui-sfc/app-shop#dev",
+    "build": "vp run -r build",
+    "test": "vp test",
+    "typecheck": "vp run -r typecheck",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "check": "vp check"
+  },
+  "dependencies": {
+    "@effect/ui": "file:./vendor/effect-ui/packages/ui",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "ts5": "npm:typescript@5.9.3",
+    "tsrs": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "overrides": {
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "bun": ">=1.3.14",
+    "node": ">=22.18.0"
+  },
+  "packageManager": "bun@1.3.14",
+  "catalog": {
+    "@effect/vitest": "4.1.6",
+    "effect": "4.1.6",
+    "tsrs": "7.1.0-beta.tsrs5",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  }
+}

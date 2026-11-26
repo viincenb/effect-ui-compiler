@@ -1,0 +1,22 @@
+{
+  "name": "@effect-ui-sfc/jsx-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Research probe 1: a runtime JSX layer for Effect UI views, no compiler",
+  "type": "module",
+  "exports": {
+    "./jsx-runtime": "./src/jsx-runtime.ts",
+    "./jsx-dev-runtime": "./src/jsx-dev-runtime.ts"
+  },
+  "scripts": {
+    "test": "vp test"
+  },
+  "devDependencies": {
+    "@effect-ui-sfc/compiler": "workspace:*",
+    "@effect/vitest": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "effect": "4.1.6"
+  }
+}
