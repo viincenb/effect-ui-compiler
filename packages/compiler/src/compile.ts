@@ -161,7 +161,7 @@ export function compile(fileName: string, text: string): Compiled {
   const derived: Array<Node> = []
   const helpers = new Map<string, Node>()
   const heads: Array<Node> = []
-  let shares: { value: Node; receives: Array<string> } | undefined
+  let shares: { value: Node; receives: Array<string>; node: Node } | undefined
   let viewExpr: Node
   let partsExpr: Node
   const nameOf = (d: Node) => bindingText(sf, d.id)
@@ -190,7 +190,7 @@ export function compile(fileName: string, text: string): Compiled {
           opts?.type === "ObjectExpression"
             ? opts.properties.find((p: Node) => p.type === "Property" && (p.key.name ?? p.key.value) === "receives")
             : undefined
-        shares = { value, receives: rec ? rec.value.elements.map((e: Node) => e.name ?? e.value) : [] }
+        shares = { value, receives: rec ? rec.value.elements.map((e: Node) => e.name ?? e.value) : [], node: st }
       } else fail(st, "only subscribe, head, provide and share may stand alone in a component")
       continue
     }
@@ -974,7 +974,10 @@ export function compile(fileName: string, text: string): Compiled {
   if (shares) {
     const v = isFn(shares.value) ? shares.value.body : shares.value
     def.push(
-      `shares: { value: (model) => ${body(rewrite(v, { where: "share" }))}, receives: [${shares.receives.map((r) => JSON.stringify(r)).join(", ")}] }`
+      // Effect UI passes `value` an object, { model, props, reads }, since #246
+      `shares: { value: ` +
+        M(shares.node) +
+        `({ model }) => ${body(rewrite(v, { where: "share" }))}, receives: [${shares.receives.map((r) => JSON.stringify(r)).join(", ")}] }`
     )
   }
 
