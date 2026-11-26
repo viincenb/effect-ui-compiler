@@ -6,9 +6,9 @@
  */
 import fs from "node:fs"
 import path from "node:path"
-import { compileDir } from "./compile.mjs"
+import { compileDir } from "./compile.ts"
 
-export default function setup(project) {
+export default function setup(project: { readonly config: { readonly root: string } }): void {
   const root = project.config.root
   const gen = path.join(root, "gen")
   fs.rmSync(gen, { recursive: true, force: true })

@@ -21,6 +21,10 @@ it("compiles a .ui.tsx module to builder code", async () => {
   const result = await server.transformRequest("/src/Counter.ui.tsx")
   expect(result?.code).toContain("Html.component(")
   expect(result?.code).not.toContain("@effect/ui-sfc")
+  // the compiler's source map reaches Vite: the module maps back to its .ui.tsx
+  const map = result?.map as { sources: Array<string>; mappings: string } | null
+  expect(map?.sources.some((s) => s.endsWith("Counter.ui.tsx"))).toBe(true)
+  expect(map?.mappings.length).toBeGreaterThan(0)
 })
 
 it("resolves the compiler's X.ui.ts imports to the .ui.tsx beside them", async () => {

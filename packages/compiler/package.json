@@ -4,27 +4,31 @@
   "private": true,
   "description": "Compiles .ui.tsx single-file components and function* components to Effect UI builder code",
   "bin": {
-    "ui-sfc": "./src/compile.mjs",
-    "ui-sfc-check": "./src/check.mjs"
+    "ui-sfc": "./src/bin/ui-sfc.ts",
+    "ui-sfc-check": "./src/bin/ui-sfc-check.ts"
   },
   "type": "module",
   "exports": {
-    ".": "./src/compile.mjs",
-    "./composables": "./src/composables.mjs",
-    "./check": "./src/check.mjs",
-    "./vitest-setup": "./src/vitest-setup.mjs"
+    ".": "./src/compile.ts",
+    "./composables": "./src/composables.ts",
+    "./check": "./src/check.ts",
+    "./vitest-setup": "./src/vitest-setup.ts"
   },
   "scripts": {
-    "typecheck": "node src/check.mjs -p ../runtime/tsconfig.json",
+    "typecheck": "node src/bin/ui-sfc-check.ts -p tsconfig.json && node src/bin/ui-sfc-check.ts -p ../runtime/tsconfig.json",
     "test": "vp test"
   },
   "dependencies": {
-    "ts5": "npm:typescript@5.9.3",
+    "@jridgewell/gen-mapping": "catalog:",
+    "@jridgewell/trace-mapping": "catalog:",
+    "oxc-parser": "catalog:",
     "tsrs": "catalog:"
   },
   "devDependencies": {
     "@effect-ui-sfc/runtime": "workspace:*",
     "@effect/vitest": "catalog:",
+    "@jridgewell/trace-mapping": "catalog:",
+    "@types/node": "catalog:",
     "effect": "catalog:",
     "vite-plus": "catalog:"
   }

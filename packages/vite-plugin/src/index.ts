@@ -11,15 +11,15 @@
  */
 import fs from "node:fs"
 import path from "node:path"
-import { compile, SfcError } from "@effect-ui-sfc/compiler"
-import { expandComposables } from "@effect-ui-sfc/compiler/composables"
+import { compileFile, SfcError } from "@effect-ui-sfc/compiler"
+import type { Plugin } from "vite-plus"
 
-const clean = (id) => id.split("?")[0]
+const clean = (id: string) => id.split("?")[0]!
 
 /** The .use.tsx files a source expands, transitively: they aren't imported by the output, so they're watched. */
-function composablesOf(file, text, seen = new Set()) {
+function composablesOf(file: string, text: string, seen = new Set<string>()): Set<string> {
   for (const [, spec] of text.matchAll(/from\s+["'](\.{1,2}\/[^"']+\.use\.tsx)["']/g)) {
-    const dep = path.resolve(path.dirname(file), spec)
+    const dep = path.resolve(path.dirname(file), spec!)
     if (seen.has(dep) || !fs.existsSync(dep)) continue
     seen.add(dep)
     composablesOf(dep, fs.readFileSync(dep, "utf8"), seen)
@@ -28,16 +28,14 @@ function composablesOf(file, text, seen = new Set()) {
 }
 
 /** Resolves `X.ui.ts` to `X.ui.tsx` when only the source exists. */
-function resolveUi(source, importer) {
+function resolveUi(source: string, importer: string | undefined): string | null {
   if (!importer || !source.startsWith(".") || !source.endsWith(".ui.ts")) return null
   const file = path.resolve(path.dirname(clean(importer)), source)
   if (fs.existsSync(file)) return null
   return fs.existsSync(file + "x") ? file + "x" : null
 }
 
-const compileUi = (file, code) => compile(file, expandComposables(file, code))
-
-export default function effectUiSfc() {
+export default function effectUiSfc(): Plugin {
   return {
     name: "effect-ui-sfc",
     enforce: "pre",
@@ -50,20 +48,21 @@ export default function effectUiSfc() {
             {
               name: "effect-ui-sfc:scan",
               resolveId: resolveUi,
-              transform: (code, id) =>
-                clean(id).endsWith(".ui.tsx") ? { code: compileUi(clean(id), code), moduleType: "ts" } : null
+              transform: (code: string, id: string) =>
+                clean(id).endsWith(".ui.tsx") ? { code: compileFile(clean(id), code).code, moduleType: "ts" } : null
             }
           ]
         }
       }
     }),
     resolveId: resolveUi,
-    transform(code, id) {
+    transform(code: string, id: string) {
       const file = clean(id)
       if (!file.endsWith(".ui.tsx")) return null
       for (const dep of composablesOf(file, code)) this.addWatchFile(dep)
       try {
-        return { code: compileUi(file, code), map: null, moduleType: "ts" }
+        const { code: out, map } = compileFile(file, code)
+        return { code: out, map, moduleType: "ts" }
       } catch (e) {
         if (e instanceof SfcError) this.error(e.message)
         throw e

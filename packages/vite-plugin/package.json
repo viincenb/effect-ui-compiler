@@ -5,15 +5,17 @@
   "description": "Vite plugin: compiles .ui.tsx single-file components (and the .use.tsx composables they use) on the fly",
   "type": "module",
   "exports": {
-    ".": "./src/index.mjs"
+    ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vp test"
+    "test": "vp test",
+    "typecheck": "ui-sfc-check -p tsconfig.json"
   },
   "dependencies": {
     "@effect-ui-sfc/compiler": "workspace:*"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
